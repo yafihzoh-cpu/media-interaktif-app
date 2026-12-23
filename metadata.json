@@ -1,0 +1,6 @@
+{
+  "name": "KompuLab — Pengenalan Komponen Software",
+  "description": "Media pembelajaran interaktif berwarna cerah untuk kelas 11 SMA: materi komponen software (sistem operasi, driver, aplikasi, pemrograman, lisensi, keamanan), simulasi eksekusi software, kuis, dan game klasifikasi software multi-level.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

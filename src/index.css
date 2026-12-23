@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Outfit", system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #f4f7fd;
+    color: #0f172a;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft luminous Royal-Sky & Warm-Gold canvas without repetitive graph lines */
+.bright-grid-bg {
+  background-color: #f4f7fd;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 8% 0%, rgba(14, 165, 233, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 95% 8%, rgba(251, 191, 36, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 85% 95%, rgba(29, 78, 216, 0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 12% 92%, rgba(16, 185, 129, 0.1) 0%, transparent 60%);
+}
+
+.surface-card {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px -14px rgba(12, 29, 94, 0.14);
+}
+
+.surface-elevated {
+  background: #ffffff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 1.5rem;
+  box-shadow:
+    0 20px 44px -18px rgba(12, 29, 94, 0.18),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.surface-navy {
+  background: linear-gradient(135deg, #0c1d5e 0%, #17328c 55%, #1d4ed8 100%);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 44px -18px rgba(12, 29, 94, 0.42);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
