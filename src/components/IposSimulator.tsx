@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { CheckCircle2, Code2, Cpu, HardDrive, Layers, Play, RotateCcw } from 'lucide-react';
+import { CheckCircle2, Play, RotateCcw } from 'lucide-react';
 import { soundEngine } from '../utils/sound';
+import { VISUAL_ASSETS } from '../data/visualAssets';
 
 const SAMPLE_PAYLOADS = [
   'Jalankan Script Python ("print(85+90)")',
@@ -15,37 +16,37 @@ const STAGES = [
     id: 1,
     title: '1. KODE / AKSI',
     role: 'Perintah Aplikasi',
-    desc: 'Pengguna menekan tombol di aplikasi atau menjalankan baris kode program sumber.',
-    icon: Code2,
-    activeCard: 'bg-sky-50 border-blue-500 shadow-md',
-    iconBg: 'bg-blue-600 text-white',
+    desc: 'Pengguna menekan tombol di aplikasi atau menjalankan baris kode sumber program.',
+    example: 'Contoh: Menulis kode atau klik tombol Export.',
+    img: VISUAL_ASSETS.ide,
+    activeCard: 'bg-sky-50 border-blue-500 shadow-md ring-2 ring-blue-200',
   },
   {
     id: 2,
     title: '2. TRANSLASI',
     role: 'Compiler / Interpreter',
-    desc: 'Kode sumber atau perintah UI diterjemahkan ke instruksi mesin biner & panggilan API.',
-    icon: Layers,
-    activeCard: 'bg-amber-50 border-amber-500 shadow-md',
-    iconBg: 'bg-amber-500 text-[#0c1d5e]',
+    desc: 'Kode sumber atau perintah UI diterjemahkan ke instruksi mesin biner (0 & 1) dan panggilan API.',
+    example: 'Contoh: Interpreter Python / Compiler GCC bekerja.',
+    img: VISUAL_ASSETS.compiler,
+    activeCard: 'bg-amber-50 border-amber-500 shadow-md ring-2 ring-amber-200',
   },
   {
     id: 3,
     title: '3. KERNEL & DRIVER',
     role: 'Eksekusi Sistem Operasi',
-    desc: 'Kernel OS mengalokasikan RAM, menjadwalkan CPU, dan memanggil Device Driver.',
-    icon: Cpu,
-    activeCard: 'bg-cyan-50 border-cyan-500 shadow-md',
-    iconBg: 'bg-[#0c1d5e] text-white',
+    desc: 'Kernel OS mengalokasikan RAM, menjadwalkan CPU, dan memanggil Device Driver hardware.',
+    example: 'Contoh: Kernel kirim sinyal ke CPU, RAM & GPU.',
+    img: VISUAL_ASSETS.kernel,
+    activeCard: 'bg-cyan-50 border-cyan-500 shadow-md ring-2 ring-cyan-200',
   },
   {
     id: 4,
     title: '4. HASIL & SIMPAN',
     role: 'Output & File System',
-    desc: 'Hasil tampil di GUI layar dan berkas ditulis aman oleh File System ke SSD atau Cloud.',
-    icon: HardDrive,
-    activeCard: 'bg-emerald-50 border-emerald-500 shadow-md',
-    iconBg: 'bg-emerald-600 text-white',
+    desc: 'Hasil tampil visual di layar GUI dan berkas ditulis aman oleh File System ke SSD atau Cloud.',
+    example: 'Contoh: Angka 175 muncul / file .docx tersimpan.',
+    img: VISUAL_ASSETS.guiDesktop,
+    activeCard: 'bg-emerald-50 border-emerald-500 shadow-md ring-2 ring-emerald-200',
   },
 ];
 
@@ -76,16 +77,16 @@ export function SoftwareFlowSimulator() {
       window.setTimeout(() => {
         soundEngine.playBeep();
         setStage(2);
-      }, 850),
+      }, 950),
       window.setTimeout(() => {
         soundEngine.playCorrect();
         setStage(3);
-      }, 1700),
+      }, 1900),
       window.setTimeout(() => {
         soundEngine.playCorrect();
         setStage(4);
         setRunning(false);
-      }, 2550)
+      }, 2850)
     );
   };
 
@@ -102,7 +103,7 @@ export function SoftwareFlowSimulator() {
         <div>
           <span className="text-xs font-bold text-blue-700">Simulasi Interaktif Software</span>
           <h4 className="text-base sm:text-lg font-display font-bold text-slate-900 mt-0.5">
-            Alur Eksekusi: Aplikasi → Translasi → Kernel &amp; Driver → Output &amp; Simpan
+            Alur Eksekusi: Kode → Translasi → Kernel &amp; Driver → Hasil &amp; Simpan
           </h4>
         </div>
 
@@ -149,11 +150,10 @@ export function SoftwareFlowSimulator() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         {STAGES.map((item) => {
           const isCurrent = stage === item.id;
           const isDone = stage > item.id || stage === 4;
-          const Icon = item.icon;
           return (
             <motion.button
               key={item.id}
@@ -166,32 +166,48 @@ export function SoftwareFlowSimulator() {
                 setRunning(false);
                 setStage(item.id);
               }}
-              className={`p-4 rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
+              className={`group rounded-xl border-2 text-left transition-all cursor-pointer flex flex-col overflow-hidden ${
                 isCurrent
                   ? item.activeCard
                   : isDone
-                    ? 'bg-emerald-50/50 border-emerald-300 text-slate-800'
-                    : 'bg-white border-slate-200 text-slate-500 hover:border-blue-300'
+                    ? 'bg-emerald-50/40 border-emerald-300 text-slate-800'
+                    : 'bg-white border-slate-200 text-slate-600 hover:border-blue-300'
               }`}
             >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-mono-num font-bold text-slate-800">{item.title}</span>
-                  {isDone && <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
-                </div>
-                <div
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center mb-3 shadow-xs ${item.iconBg}`}
-                >
-                  <Icon className="w-5 h-5" />
-                </div>
-                <div className="text-xs font-bold text-slate-900 mb-1">{item.role}</div>
-                <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+              <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden relative border-b border-slate-100">
+                <img
+                  src={item.img}
+                  alt={item.title}
+                  loading="lazy"
+                  className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+                    stage > 0 && !isCurrent && !isDone ? 'opacity-70 grayscale-[20%]' : 'opacity-100'
+                  }`}
+                />
+                {isDone && (
+                  <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+                    <CheckCircle2 className="w-4 h-4" />
+                  </div>
+                )}
               </div>
-              {isCurrent && (
-                <div className="mt-3 pt-2 border-t border-slate-200 text-[11px] font-semibold text-blue-700">
-                  Lapisan aktif sedang bekerja
+
+              <div className="p-3.5 flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <div className="text-[11px] font-mono-num font-bold text-blue-700">
+                    {item.title}
+                  </div>
+                  <div className="text-sm font-display font-bold text-slate-900 mt-0.5">
+                    {item.role}
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed mt-1">{item.desc}</p>
                 </div>
-              )}
+                <div className="pt-2 border-t border-slate-200/70 text-[11px] text-slate-500 font-medium">
+                  {isCurrent ? (
+                    <span className="text-blue-700 font-bold">Sedang diproses di tahap ini</span>
+                  ) : (
+                    item.example
+                  )}
+                </div>
+              </div>
             </motion.button>
           );
         })}
@@ -203,11 +219,11 @@ export function SoftwareFlowSimulator() {
           <span className="font-mono-num font-semibold text-slate-900 truncate">"{payload}"</span>
         </div>
         <div className="text-blue-800 font-semibold">
-          {stage === 0 && 'Klik "Jalankan Simulasi" untuk melihat alur eksekusi'}
-          {stage === 1 && 'Tahap 1: Aplikasi menerima aksi pengguna'}
-          {stage === 2 && 'Tahap 2: Compiler/Interpreter & API menerjemahkan instruksi'}
-          {stage === 3 && 'Tahap 3: Kernel OS & Driver mengendalikan CPU/RAM'}
-          {stage === 4 && 'Tahap 4: Hasil tampil di GUI & disimpan oleh File System'}
+          {stage === 0 && 'Klik "Jalankan Simulasi" atau pilih kartu tahap di atas'}
+          {stage === 1 && 'Tahap 1: Aplikasi menerima aksi pengguna / membaca kode sumber'}
+          {stage === 2 && 'Tahap 2: Compiler/Interpreter & API menerjemahkan instruksi ke biner'}
+          {stage === 3 && 'Tahap 3: Kernel OS & Driver mengendalikan CPU, RAM, dan perangkat keras'}
+          {stage === 4 && 'Tahap 4: Hasil tampil di GUI layar & disimpan oleh File System ke SSD'}
         </div>
       </div>
     </div>

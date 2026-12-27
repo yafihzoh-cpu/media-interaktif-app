@@ -34,7 +34,7 @@ export const SLIDES_META: SlideMeta[] = [
   { id: 23, title: '06.1 Latihan Soal', sub: 'Uji Pemahaman Mandiri', section: 'latihan' },
   { id: 24, title: '06.2 Kuis Interaktif', sub: '5 Soal Kuis Utama Berwaktu', section: 'kuis' },
   { id: 25, title: '06.3 Hasil Belajar', sub: 'Scorecard & Sertifikat', section: 'hasil' },
-  { id: 26, title: '06.4 Game Edukasi', sub: 'Robo-Byte Runner: Lari & Koin', section: 'game' },
+  { id: 26, title: '06.4 Game Edukasi', sub: 'Lari Komponen (Level 1–3)', section: 'game' },
   { id: 27, title: '07 Kesimpulan', sub: 'Rangkuman Intisari Materi', section: 'kesimpulan' },
   { id: 28, title: 'Penutup', sub: 'Terima Kasih & Apresiasi', section: 'penutup' },
 ];
@@ -64,8 +64,8 @@ export const GUIDE_ITEMS: GuideItem[] = [
   {
     id: 3,
     title: 'GAME',
-    desc: 'Mainkan Robo-Byte Runner: Lari & Kumpulkan Koin',
-    detail: 'Lari, lompat 2x melewati virus malware, dan kumpulkan koin serta kartu software!',
+    desc: 'Mainkan Lari Komponen Software (Level 1–3)',
+    detail: 'Lari, lompat 2x melewati virus, kumpulkan koin & kartu sesuai kategori tiap level!',
     slideId: 26,
   },
 ];
@@ -132,10 +132,12 @@ export const SOFTWARE_COMPONENTS_DATA: SoftwareComponentInfo[] = [
     category: 'middleware',
     categoryLabel: 'Middleware & Penghubung',
     iconName: 'Plug',
-    description: 'Program penerjemah khusus agar sistem operasi dapat mengenali dan mengendalikan hardware.',
+    description:
+      'Program penerjemah khusus yang menjadi jembatan antara sistem operasi dan perangkat keras spesifik agar bisa saling berkomunikasi.',
     detail:
-      'Tanpa driver yang tepat, sistem operasi tidak tahu cara mengirim sinyal gambar ke GPU atau mencetak halaman ke printer.',
-    example: 'Driver kartu grafis NVIDIA/AMD, driver Wi-Fi, dan driver printer.',
+      'Setiap merek printer, kartu grafis (GPU), audio, webcam, atau adaptor Wi-Fi memiliki bahasa sinyal elektronik berbeda. Driver menerjemahkan perintah umum OS (misal "Cetak dokumen" atau "Render layar 144Hz") menjadi instruksi hardware yang tepat.',
+    example:
+      'NVIDIA GeForce Driver / AMD Adrenalin (kartu grafis game & desain), Realtek Audio Driver (speaker & mikrofon), Epson/HP Printer Driver (printer), dan Intel Wi-Fi Driver.',
   },
   {
     id: 'firmware',
@@ -143,32 +145,38 @@ export const SOFTWARE_COMPONENTS_DATA: SoftwareComponentInfo[] = [
     category: 'middleware',
     categoryLabel: 'Middleware & Penghubung',
     iconName: 'Sliders',
-    description: 'Perangkat lunak permanen yang tertanam langsung di chip ROM/flash pada motherboard.',
+    description:
+      'Perangkat lunak permanen tingkat rendah yang tertanam langsung di dalam chip memori ROM/flash pada motherboard atau perangkat elektronik.',
     detail:
-      'Menjalankan pemeriksaan awal perangkat keras (POST) saat komputer dinyalakan lalu menyerahkan kendali ke sistem operasi.',
-    example: 'Menu UEFI Setup untuk mengatur urutan boot SSD/Flashdisk dan konfigurasi dasar PC.',
+      'Berbeda dari aplikasi biasa yang terhapus saat PC mati, firmware tetap tersimpan meski tanpa listrik. Saat tombol power ditekan, UEFI/BIOS melakukan POST (mengecek CPU, RAM, keyboard, SSD), mengatur kecepatan kipas/clock, lalu memanggil Bootloader OS.',
+    example:
+      'Menu UEFI Setup pada laptop ASUS/Lenovo/Dell untuk memilih boot dari Flashdisk saat instal ulang Windows, serta firmware di dalam router Wi-Fi, smart TV, dan SSD.',
   },
   {
     id: 'api',
-    name: 'API & Library Runtime',
+    name: 'Middleware, API & Library Runtime',
     category: 'middleware',
     categoryLabel: 'Middleware & Penghubung',
     iconName: 'Code2',
-    description: 'Kumpulan fungsi dan protokol siap pakai yang menghubungkan antar komponen software.',
+    description:
+      'Lapisan perangkat lunak perantara dan kumpulan fungsi siap pakai yang menghubungkan antar aplikasi maupun layanan server/cloud.',
     detail:
-      'Memungkinkan pengembang memanggil fitur kamera, peta, atau grafis 3D tanpa menulis ulang kode dari nol.',
-    example: 'DirectX / Vulkan untuk game 3D, serta Web API untuk mengambil data cuaca atau peta.',
+      'Middleware mengatur pertukaran data, autentikasi login, dan kompatibilitas antar program berbeda tanpa developer harus menulis ulang kode dari nol. Runtime library menyediakan mesin pendukung agar aplikasi grafis 3D, game, atau web bisa berjalan mulus.',
+    example:
+      'DirectX & Vulkan (menghubungkan game ke kartu grafis), Google Maps API (menampilkan peta di aplikasi ojek online), Payment Gateway API (Midtrans/QRIS), dan Visual C++ / .NET Runtime.',
   },
   {
     id: 'office',
-    name: 'Software Produktivitas',
+    name: 'Software Produktivitas (Office)',
     category: 'application',
     categoryLabel: 'Software Aplikasi',
     iconName: 'FileText',
-    description: 'Aplikasi untuk mengolah dokumen teks, tabel perhitungan angka, dan bahan presentasi.',
+    description:
+      'Kumpulan aplikasi kerja untuk membuat dokumen teks terformat, mengolah data angka & tabel rumus, membuat presentasi visual, hingga pencatatan digital.',
     detail:
-      'Digunakan luas di sekolah dan dunia kerja untuk penulisan laporan, analisis data statistik, hingga paparan visual.',
-    example: 'Microsoft Word, Excel, PowerPoint, Google Docs, dan LibreOffice.',
+      'Pengolah kata mendukung tata letak paragraf, daftar isi otomatis, dan sitasi. Spreadsheet mengelola ribuan baris data dengan rumus logika (SUM, IF, VLOOKUP) dan grafik batang. Aplikasi presentasi menggabungkan teks, gambar, transisi, dan bagan agar mudah dipaparkan di depan audiens.',
+    example:
+      'Microsoft Word & Google Docs (makalah/laporan), Microsoft Excel & Google Sheets (nilai siswa/keuangan), PowerPoint & Google Slides (bahan presentasi), serta Notion & LibreOffice.',
   },
   {
     id: 'multimedia',
@@ -176,10 +184,12 @@ export const SOFTWARE_COMPONENTS_DATA: SoftwareComponentInfo[] = [
     category: 'application',
     categoryLabel: 'Software Aplikasi',
     iconName: 'Palette',
-    description: 'Aplikasi untuk membuat desain grafis, mengedit foto/video, serta memutar media.',
+    description:
+      'Aplikasi kreatif untuk merancang grafis vektor, antarmuka aplikasi (UI/UX), menyunting foto, mengedit video/audio multi-track, hingga memutar film dan musik.',
     detail:
-      'Memanfaatkan akselerasi GPU untuk merender grafik vektor, layer ilustrasi, audio multi-track, dan video beresolusi tinggi.',
-    example: 'Figma, Canva, Adobe Photoshop, CapCut, dan VLC Media Player.',
+      'Software ini memanfaatkan pemrosesan paralel GPU untuk merender lapisan (layer) gambar, gradasi warna presisi, efek visual, potongan klip video HD/4K, dan gelombang suara stereo. Memungkinkan kreator menghasilkan poster, animasi, hingga prototype aplikasi interaktif.',
+    example:
+      'Figma & Canva (desain poster & UI/UX), Adobe Photoshop & GIMP (edit foto), CapCut & Adobe Premiere Pro (edit video), Audacity (edit audio), serta VLC Media Player & Spotify.',
   },
   {
     id: 'browser',
@@ -187,10 +197,12 @@ export const SOFTWARE_COMPONENTS_DATA: SoftwareComponentInfo[] = [
     category: 'application',
     categoryLabel: 'Software Aplikasi',
     iconName: 'Globe',
-    description: 'Aplikasi gerbang akses informasi web, aplikasi cloud, dan komunikasi daring.',
+    description:
+      'Aplikasi gerbang utama untuk mengakses informasi internet, menjalankan aplikasi berbasis web/cloud, serta berinteraksi rapat dan belajar jarak jauh.',
     detail:
-      'Menerjemahkan kode HTML, CSS, dan JavaScript menjadi halaman interaktif dengan perlindungan sandbox keamanan.',
-    example: 'Google Chrome, Mozilla Firefox, Microsoft Edge, dan Zoom.',
+      'Browser memiliki rendering engine yang membaca kode HTML, CSS, dan JavaScript lalu menampilkannya menjadi halaman interaktif. Fitur multi-tab dan isolasi keamanan (sandbox) mencegah satu situs berbahaya merusak sistem operasi. Aplikasi kolaborasi menghubungkan kamera, mikrofon, dan berbagi layar secara real-time.',
+    example:
+      'Google Chrome, Mozilla Firefox, Microsoft Edge, dan Safari (browser web), ditambah Zoom, Google Meet, Microsoft Teams, dan Discord (rapat & kolaborasi daring).',
   },
   {
     id: 'antivirus',
@@ -198,10 +210,12 @@ export const SOFTWARE_COMPONENTS_DATA: SoftwareComponentInfo[] = [
     category: 'utility',
     categoryLabel: 'Software Utilitas',
     iconName: 'ShieldCheck',
-    description: 'Perangkat lunak pelindung sistem dari virus, trojan, ransomware, dan akses jaringan ilegal.',
+    description:
+      'Perangkat lunak pelindung berlapis yang menjaga komputer dari virus, trojan, spyware, ransomware, serta akses jaringan mencurigakan.',
     detail:
-      'Memindai file secara real-time, memblokir tautan phishing berbahaya, dan menyaring lalu lintas koneksi internet.',
-    example: 'Windows Defender, Bitdefender, dan Firewall bawaan sistem operasi.',
+      'Antivirus bekerja secara real-time memindai file yang baru diunduh atau flashdisk yang dicolokkan dengan mencocokkan tanda tangan malware (signature) dan perilaku aneh. Firewall menyaring lalu lintas koneksi keluar-masuk internet agar peretas tidak bisa masuk lewat port tersembunyi.',
+    example:
+      'Windows Defender (bawaan Windows 11), Bitdefender, Kaspersky, Malwarebytes, dan Windows Firewall.',
   },
   {
     id: 'backup',
@@ -209,10 +223,12 @@ export const SOFTWARE_COMPONENTS_DATA: SoftwareComponentInfo[] = [
     category: 'utility',
     categoryLabel: 'Software Utilitas',
     iconName: 'Cloud',
-    description: 'Utilitas pencadangan otomatis untuk mengamankan salinan berkas penting di cloud atau drive lain.',
+    description:
+      'Utilitas pencadangan otomatis yang menyalin berkas penting dari SSD/harddisk ke server cloud internet atau media penyimpanan terpisah.',
     detail:
-      'Mencegah kehilangan data permanen saat terjadi kerusakan SSD, serangan ransomware, atau kesalahan hapus file.',
-    example: 'Google Drive Sync, OneDrive, dan Time Machine.',
+      'Jika laptop rusak, hilang, terkena ransomware, atau file tugas tidak sengaja terhapus, salinan cadangan tetap bisa dipulihkan (restore) dari riwayat versi sebelumnya. Sinkronisasi cloud juga memungkinkan file yang sama dibuka di HP, tablet, dan laptop.',
+    example:
+      'Google Drive Sync, Microsoft OneDrive, iCloud Drive, Dropbox, dan Time Machine (macOS).',
   },
   {
     id: 'optimizer',
@@ -220,10 +236,12 @@ export const SOFTWARE_COMPONENTS_DATA: SoftwareComponentInfo[] = [
     category: 'utility',
     categoryLabel: 'Software Utilitas',
     iconName: 'Gauge',
-    description: 'Alat bantu membersihkan file sampah sementara dan memantau kesehatan kinerja sistem.',
+    description:
+      'Alat bantu pemeliharaan untuk membersihkan file sementara (cache), mengatur program startup, serta memantau beban CPU, RAM, suhu, dan kapasitas SSD.',
     detail:
-      'Mengelola aplikasi startup, menghapus cache usang, dan mengecek kapasitas penyimpanan serta suhu sistem.',
-    example: 'Disk Cleanup, Storage Sense, dan Resource Monitor.',
+      'Cache dan file instalasi lama yang menumpuk bisa memenuhi ruang disk dan memperlambat kinerja. Optimizer juga membantu mengenali aplikasi mana yang menyedot RAM atau daya baterai berlebih agar komputer tetap responsif saat belajar atau bekerja.',
+    example:
+      'Disk Cleanup & Storage Sense (Windows), Task Manager / Resource Monitor, CCleaner, dan Activity Monitor (macOS).',
   },
 ];
 

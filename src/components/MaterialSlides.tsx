@@ -32,6 +32,67 @@ import { SOFTWARE_COMPONENTS_DATA } from '../data/curriculum';
 import { SoftwareComponentInfo } from '../types';
 import { soundEngine } from '../utils/sound';
 import { SoftwareFlowSimulator } from './IposSimulator';
+import { COMPONENT_IMAGE_MAP, VISUAL_ASSETS } from '../data/visualAssets';
+
+interface HardwareExample {
+  id: string;
+  name: string;
+  role: string;
+  desc: string;
+  softwareLink: string;
+  img: string;
+}
+
+const HARDWARE_EXAMPLES: HardwareExample[] = [
+  {
+    id: 'cpu',
+    name: 'CPU (Processor)',
+    role: 'Pemrosesan · Inti Komputer',
+    desc: 'Chip kotak logam kecil yang menjadi otak pemroses seluruh perhitungan dan perintah.',
+    softwareLink: 'Menjalankan instruksi kode dari sistem operasi dan aplikasi secara berurutan.',
+    img: VISUAL_ASSETS.cpu,
+  },
+  {
+    id: 'ram',
+    name: 'RAM (Memori)',
+    role: 'Memori Kerja · Sementara',
+    desc: 'Papan sirkuit panjang berkepingan memori untuk menyimpan data aplikasi yang sedang aktif.',
+    softwareLink: 'Menampung program yang sedang dibuka agar cepat diakses oleh CPU.',
+    img: VISUAL_ASSETS.ram,
+  },
+  {
+    id: 'ssd',
+    name: 'SSD / Harddisk',
+    role: 'Penyimpanan Data · Permanen',
+    desc: 'Media penyimpan berbentuk kotak ramping atau keping M.2 untuk seluruh file dan sistem.',
+    softwareLink: 'Menyimpan file sistem operasi, installer aplikasi, dokumen, dan foto pengguna.',
+    img: VISUAL_ASSETS.ssd,
+  },
+  {
+    id: 'keyboard',
+    name: 'Keyboard',
+    role: 'Perangkat Input · Teks',
+    desc: 'Papan tombol fisik berisi huruf, angka, dan tombol fungsi untuk mengetik perintah.',
+    softwareLink: 'Mengirim kode ketikan ke aplikasi pengolah kata, browser, atau pintasan sistem.',
+    img: VISUAL_ASSETS.keyboard,
+  },
+  {
+    id: 'mouse',
+    name: 'Mouse',
+    role: 'Perangkat Input · Penunjuk',
+    desc: 'Alat genggam ergonomis untuk menggerakkan kursor, memilih menu, dan menggulir layar.',
+    softwareLink: 'Mengontrol antarmuka grafis (GUI) pada sistem operasi dan aplikasi desain.',
+    img: VISUAL_ASSETS.mouse,
+  },
+  {
+    id: 'monitor',
+    name: 'Monitor',
+    role: 'Perangkat Output · Visual',
+    desc: 'Layar datar yang menampilkan gambar, teks, video, dan tampilan antarmuka komputer.',
+    softwareLink: 'Menampilkan hasil olahan visual dari aplikasi dan sistem operasi kepada pengguna.',
+    img: VISUAL_ASSETS.monitor,
+  },
+];
 
 const ICON_LOOKUP: Record<string, typeof Cpu> = {
   Cpu,
@@ -58,6 +119,7 @@ export function MaterialSlides({
   onNavigateSlide: (slide: number) => void;
 }) {
   const [selectedComponent, setSelectedComponent] = useState<SoftwareComponentInfo | null>(null);
+  const [zoomedHardware, setZoomedHardware] = useState<HardwareExample | null>(null);
   const [activeApp, setActiveApp] = useState<string | null>(null);
 
   const openComponentModal = (id: string) => {
@@ -183,6 +245,46 @@ export function MaterialSlides({
                 </p>
               </div>
             </div>
+
+            {/* Galeri Contoh Gambar Komponen Hardware */}
+            <div className="space-y-3 pt-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-base sm:text-lg font-display font-bold text-slate-900">
+                  Contoh Gambar Komponen Hardware
+                </h3>
+                <span className="text-xs text-slate-500">Klik gambar untuk memperbesar</span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {HARDWARE_EXAMPLES.map((hw) => (
+                  <button
+                    key={hw.id}
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playClick();
+                      setZoomedHardware(hw);
+                    }}
+                    className="group bg-white border border-slate-200 hover:border-blue-400 rounded-xl overflow-hidden text-left transition-all hover:shadow-md cursor-pointer flex flex-col"
+                  >
+                    <div className="aspect-[4/3] w-full bg-slate-50 overflow-hidden border-b border-slate-100">
+                      <img
+                        src={hw.img}
+                        alt={hw.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="p-3.5 space-y-1 flex-1 flex flex-col">
+                      <div className="text-[11px] font-semibold text-blue-700">{hw.role}</div>
+                      <div className="font-display font-bold text-sm text-slate-900">
+                        {hw.name}
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed">{hw.desc}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
           </motion.div>
         )}
 
@@ -290,46 +392,94 @@ export function MaterialSlides({
               <span className="text-xs font-mono-num text-slate-500">2.1 Software Sistem</span>
             </div>
 
-            <div className="surface-card p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-5 space-y-3">
-                <h3 className="text-2xl font-display font-extrabold text-slate-900">
-                  Fondasi Pengendali Komputer
-                </h3>
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                  <strong>Software Sistem</strong> mengelola komponen perangkat keras dan
-                  menyediakan platform agar seluruh aplikasi dapat berjalan stabil.
-                </p>
-                <p className="text-xs text-blue-700 font-semibold">
-                  Klik salah satu kartu di samping untuk melihat penjelasan lengkapnya.
+            <div className="surface-card p-6 space-y-5">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
+                <div className="space-y-1.5 max-w-2xl">
+                  <h3 className="text-xl sm:text-2xl font-display font-extrabold text-slate-900">
+                    Fondasi Pengendali Komputer
+                  </h3>
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    <strong>Software Sistem</strong> mengelola komponen perangkat keras dan
+                    menyediakan platform agar seluruh aplikasi dapat berjalan stabil.
+                  </p>
+                </div>
+                <p className="text-xs text-blue-700 font-semibold shrink-0">
+                  Klik kartu untuk detail &amp; contohnya
                 </p>
               </div>
 
-              <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[
-                  { id: 'kernel', name: 'Kernel OS', icon: Cpu, tag: 'Inti Sistem', grad: 'from-sky-500 to-blue-600' },
-                  { id: 'firmware', name: 'BIOS / UEFI', icon: Sliders, tag: 'Firmware', grad: 'from-orange-500 to-amber-500' },
-                  { id: 'driver', name: 'Device Driver', icon: Plug, tag: 'Penerjemah', grad: 'from-indigo-500 to-violet-600' },
-                  { id: 'filesystem', name: 'File System', icon: FolderTree, tag: 'Struktur File', grad: 'from-emerald-500 to-teal-500' },
-                  { id: 'antivirus', name: 'Antivirus', icon: ShieldCheck, tag: 'Proteksi', grad: 'from-rose-500 to-pink-500' },
-                  { id: 'optimizer', name: 'Optimizer', icon: Gauge, tag: 'Utilitas', grad: 'from-cyan-500 to-sky-600' },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => openComponentModal(item.id)}
-                      className="p-4 rounded-xl bg-white border border-indigo-200 hover:border-indigo-400 hover:shadow-md flex flex-col items-center text-center transition-all cursor-pointer group"
-                    >
-                      <div
-                        className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.grad} text-white flex items-center justify-center mb-2 shadow-sm group-hover:scale-110 transition-transform`}
-                      >
-                        <Icon className="w-6 h-6" />
+                  {
+                    id: 'kernel',
+                    name: 'Kernel OS',
+                    tag: 'Inti Sistem Operasi',
+                    short: 'Jembatan utama yang mengatur CPU, RAM, dan komunikasi langsung ke hardware.',
+                    img: VISUAL_ASSETS.kernel,
+                  },
+                  {
+                    id: 'firmware',
+                    name: 'BIOS / UEFI',
+                    tag: 'Firmware Motherboard',
+                    short: 'Program permanen di chip ROM yang mengecek hardware saat komputer dinyalakan.',
+                    img: VISUAL_ASSETS.firmware,
+                  },
+                  {
+                    id: 'driver',
+                    name: 'Device Driver',
+                    tag: 'Penerjemah Hardware',
+                    short: 'Membuat OS mengenali printer, kartu grafis (GPU), audio, dan Wi-Fi.',
+                    img: VISUAL_ASSETS.driver,
+                  },
+                  {
+                    id: 'filesystem',
+                    name: 'File System',
+                    tag: 'Struktur Penyimpanan',
+                    short: 'Menata berkas dan folder di SSD/harddisk (NTFS, APFS, ext4).',
+                    img: VISUAL_ASSETS.filesystem,
+                  },
+                  {
+                    id: 'antivirus',
+                    name: 'Antivirus & Firewall',
+                    tag: 'Proteksi Sistem',
+                    short: 'Mendeteksi malware real-time dan menyaring koneksi jaringan berbahaya.',
+                    img: VISUAL_ASSETS.antivirus,
+                  },
+                  {
+                    id: 'optimizer',
+                    name: 'System Optimizer',
+                    tag: 'Utilitas Performa',
+                    short: 'Membersihkan cache sementara dan memantau beban CPU/RAM.',
+                    img: VISUAL_ASSETS.optimizer,
+                  },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => openComponentModal(item.id)}
+                    className="rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md text-left transition-all cursor-pointer group overflow-hidden flex flex-col"
+                  >
+                    <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                      <img
+                        src={item.img}
+                        alt={item.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="p-3.5 space-y-1 flex-1 flex flex-col">
+                      <div className="text-[11px] font-semibold text-blue-700">{item.tag}</div>
+                      <div className="font-display font-bold text-sm text-slate-900">
+                        {item.name}
                       </div>
-                      <span className="font-semibold text-xs text-slate-900">{item.name}</span>
-                      <span className="text-[11px] text-slate-500 mt-0.5">{item.tag}</span>
-                    </button>
-                  );
-                })}
+                      <p className="text-xs text-slate-600 leading-relaxed flex-1">{item.short}</p>
+                      <span className="pt-2 text-[11px] font-semibold text-indigo-600 inline-flex items-center gap-1">
+                        <span>Lihat detail &amp; contoh</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </span>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           </motion.div>
@@ -439,61 +589,61 @@ export function MaterialSlides({
                 {[
                   {
                     role: 'IDE & Code Editor',
-                    icon: Code2,
-                    badge: 'Penulisan Kode',
-                    desc: 'Lingkungan kerja lengkap dengan penyorot sintaks, pelengkap kode otomatis, dan terminal.',
+                    label: 'Penulisan Kode',
+                    desc: 'Lingkungan kerja lengkap dengan penyorot sintaks warna, pelengkap kode otomatis, pengelola folder proyek, dan terminal terintegrasi.',
                     task: 'Visual Studio Code, PyCharm, Android Studio.',
-                    tone: 'bg-sky-50 border-sky-300 text-sky-700',
+                    img: VISUAL_ASSETS.ide,
                   },
                   {
                     role: 'Compiler',
-                    icon: FileCode2,
-                    badge: 'Penerjemah Penuh',
-                    desc: 'Menerjemahkan seluruh kode sumber sekaligus menjadi program mesin yang sangat cepat.',
+                    label: 'Penerjemah Penuh',
+                    desc: 'Menerjemahkan seluruh kode sumber sekaligus menjadi satu file program mesin biner (.exe/binary) sehingga berjalan sangat cepat.',
                     task: 'GCC (C/C++), Rustc, TypeScript Compiler.',
-                    tone: 'bg-orange-50 border-orange-300 text-orange-700',
+                    img: VISUAL_ASSETS.compiler,
                   },
                   {
                     role: 'Interpreter',
-                    icon: Terminal,
-                    badge: 'Eksekusi Langsung',
-                    desc: 'Membaca dan menjalankan instruksi kode baris demi baris secara langsung.',
+                    label: 'Eksekusi Langsung',
+                    desc: 'Membaca dan menjalankan instruksi kode baris demi baris secara langsung tanpa membuat file biner terpisah terlebih dahulu.',
                     task: 'Python Interpreter, Node.js V8, PHP.',
-                    tone: 'bg-emerald-50 border-emerald-300 text-emerald-700',
+                    img: VISUAL_ASSETS.interpreter,
                   },
                   {
                     role: 'Debugger & Git',
-                    icon: Wrench,
-                    badge: 'Uji & Kolaborasi',
-                    desc: 'Melacak kesalahan logika (bug) dan mencatat riwayat perubahan kode tim.',
+                    label: 'Uji & Kolaborasi',
+                    desc: 'Melacak kesalahan logika (bug) langkah demi langkah serta mencatat riwayat perubahan kode agar aman dikerjakan bersama tim.',
                     task: 'Chrome DevTools, GDB, Git & GitHub.',
-                    tone: 'bg-violet-50 border-violet-300 text-violet-700',
+                    img: VISUAL_ASSETS.debuggerGit,
                   },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.role}
-                      className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <span className={`text-xs font-bold px-2 py-0.5 rounded border ${item.tone}`}>
-                            {item.badge}
-                          </span>
-                          <Icon className="w-5 h-5 text-slate-600" />
+                ].map((item) => (
+                  <div
+                    key={item.role}
+                    className="rounded-xl bg-white border border-slate-200 overflow-hidden flex flex-col justify-between shadow-2xs"
+                  >
+                    <div>
+                      <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                        <img
+                          src={item.img}
+                          alt={item.role}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="p-4">
+                        <div className="text-[11px] font-semibold text-blue-700 mb-0.5">
+                          {item.label}
                         </div>
-                        <h4 className="font-display font-bold text-base text-slate-900 mb-1">
+                        <h4 className="font-display font-bold text-base text-slate-900 mb-1.5">
                           {item.role}
                         </h4>
-                        <p className="text-xs text-slate-600 leading-relaxed mb-3">{item.desc}</p>
-                      </div>
-                      <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-500">
-                        Contoh: {item.task}
+                        <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
                       </div>
                     </div>
-                  );
-                })}
+                    <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-600">
+                      <strong className="text-slate-800">Contoh:</strong> {item.task}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </motion.div>
@@ -524,35 +674,78 @@ export function MaterialSlides({
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {[
-                  { id: 'kernel', name: 'Kernel OS', icon: Cpu, desc: 'Jantung penghubung aplikasi dan hardware', grad: 'from-blue-600 to-cyan-500' },
-                  { id: 'process-mgr', name: 'Process Manager', icon: Activity, desc: 'Mengatur jadwal multitasking CPU', grad: 'from-orange-500 to-amber-500' },
-                  { id: 'memory-mgr', name: 'Memory Manager', icon: Layers, desc: 'Mengalokasikan ruang RAM aktif', grad: 'from-violet-600 to-fuchsia-500' },
-                  { id: 'filesystem', name: 'File System', icon: FolderTree, desc: 'Menata berkas NTFS, APFS, & ext4', grad: 'from-emerald-500 to-teal-500' },
-                  { id: 'ui-shell', name: 'UI (GUI & CLI)', icon: Layout, desc: 'Antarmuka grafis & baris perintah', grad: 'from-rose-500 to-pink-500' },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => openComponentModal(item.id)}
-                      className="p-4 rounded-xl bg-slate-50 hover:bg-white border border-indigo-200 hover:border-indigo-400 hover:shadow-md flex flex-col items-center text-center transition-all cursor-pointer group"
-                    >
-                      <div
-                        className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${item.grad} text-white flex items-center justify-center mb-3 shadow-sm group-hover:scale-105 transition-transform`}
-                      >
-                        <Icon className="w-7 h-7" />
+                  {
+                    id: 'kernel',
+                    name: 'Kernel OS',
+                    role: 'Pusat Kendali Sistem',
+                    desc: 'Jantung terdalam sistem operasi yang menjembatani perintah aplikasi dengan CPU, RAM, dan perangkat keras.',
+                    example: 'Linux Kernel (Android/Ubuntu), Windows NT Kernel.',
+                    img: VISUAL_ASSETS.kernel,
+                  },
+                  {
+                    id: 'process-mgr',
+                    name: 'Process Manager',
+                    role: 'Penjadwal Multitasking',
+                    desc: 'Mengatur giliran eksekusi CPU agar banyak aplikasi berjalan mulus bersamaan tanpa saling membekukan sistem.',
+                    example: 'Task Manager (Windows), Activity Monitor (macOS).',
+                    img: VISUAL_ASSETS.processMgr,
+                  },
+                  {
+                    id: 'memory-mgr',
+                    name: 'Memory Manager',
+                    role: 'Pengelola Ruang RAM',
+                    desc: 'Membagi dan mengamankan alamat memori RAM untuk tiap aplikasi aktif agar data program tidak saling tertimpa.',
+                    example: 'Mengatur RAM saat membuka banyak tab browser.',
+                    img: VISUAL_ASSETS.memoryMgr,
+                  },
+                  {
+                    id: 'filesystem',
+                    name: 'File System',
+                    role: 'Penata Berkas & Izin',
+                    desc: 'Mengelola struktur folder, penamaan file, hak akses baca-tulis, dan lokasi fisik data pada SSD/harddisk.',
+                    example: 'NTFS (Windows), APFS (macOS), ext4 (Linux).',
+                    img: VISUAL_ASSETS.filesystem,
+                  },
+                  {
+                    id: 'ui-shell',
+                    name: 'UI (GUI & CLI)',
+                    role: 'Antarmuka Pengguna',
+                    desc: 'Lapisan visual (jendela & ikon klik) maupun baris perintah teks tempat manusia memberi instruksi ke OS.',
+                    example: 'Desktop GUI Windows & Terminal / PowerShell.',
+                    img: VISUAL_ASSETS.guiDesktop,
+                  },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => openComponentModal(item.id)}
+                    className="rounded-xl bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md text-left transition-all cursor-pointer group overflow-hidden flex flex-col"
+                  >
+                    <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                      <img
+                        src={item.img}
+                        alt={item.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                      <div>
+                        <div className="text-[11px] font-semibold text-indigo-700">{item.role}</div>
+                        <h4 className="font-display font-bold text-sm sm:text-base text-slate-900 mt-0.5">
+                          {item.name}
+                        </h4>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">{item.desc}</p>
                       </div>
-                      <h4 className="font-display font-bold text-sm text-slate-900">{item.name}</h4>
-                      <p className="text-[11px] text-slate-600 mt-1 line-clamp-2">{item.desc}</p>
-                      <span className="mt-3 text-[11px] font-semibold text-indigo-600 flex items-center gap-1">
-                        <span>Detail</span>
-                        <ArrowRight className="w-3 h-3" />
-                      </span>
-                    </button>
-                  );
-                })}
+                      <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px]">
+                        <span className="text-slate-500 truncate">Contoh: {item.example}</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                      </div>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           </motion.div>
@@ -573,62 +766,79 @@ export function MaterialSlides({
               <span className="text-xs font-mono-num text-slate-500">3.2 Lapisan Penghubung</span>
             </div>
 
-            <div className="surface-card p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-              {[
-                {
-                  id: 'driver',
-                  title: 'Device Driver',
-                  icon: Plug,
-                  desc: 'Modul penerjemah agar OS memahami sinyal hardware tertentu seperti kartu grafis, audio, webcam, dan printer.',
-                  note: 'Tanpa driver tepat, fitur perangkat tidak bekerja optimal.',
-                  grad: 'from-sky-500 to-blue-600',
-                  bg: 'bg-sky-50/70 border-sky-200',
-                },
-                {
-                  id: 'firmware',
-                  title: 'Firmware (BIOS/UEFI)',
-                  icon: Sliders,
-                  desc: 'Program tingkat rendah yang tersimpan permanen di chip ROM motherboard untuk menyalakan dan mengecek hardware saat boot.',
-                  note: 'Mengatur urutan boot drive dan konfigurasi clock CPU.',
-                  grad: 'from-orange-500 to-amber-500',
-                  bg: 'bg-orange-50/70 border-orange-200',
-                },
-                {
-                  id: 'api',
-                  title: 'API & Library Runtime',
-                  icon: Code2,
-                  desc: 'Jembatan standar fungsi siap pakai (seperti DirectX, Vulkan, REST API) agar aplikasi dapat saling bertukar layanan.',
-                  note: 'Mempercepat developer membangun fitur multimedia & cloud.',
-                  grad: 'from-violet-600 to-fuchsia-500',
-                  bg: 'bg-violet-50/70 border-violet-200',
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
+            <div className="surface-card p-6 space-y-4">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Selain inti Sistem Operasi, komputer membutuhkan lapisan penghubung agar aplikasi
+                bisa berbicara lancar dengan perangkat keras maupun layanan internet. Klik tiap kartu
+                untuk melihat penjelasan lebih lengkap.
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  {
+                    id: 'driver',
+                    title: 'Device Driver',
+                    role: 'Penerjemah Perangkat Keras',
+                    desc: 'Program khusus agar sistem operasi memahami bahasa sinyal hardware spesifik seperti GPU, printer, speaker, webcam, dan Wi-Fi.',
+                    why: 'Tanpa driver tepat, fitur resolusi layar tinggi, suara, atau cetak dokumen tidak berjalan optimal.',
+                    example:
+                      'NVIDIA GeForce / AMD Driver (GPU), Realtek Audio, Epson/HP Printer Driver, Intel Wi-Fi Driver.',
+                    img: VISUAL_ASSETS.driver,
+                  },
+                  {
+                    id: 'firmware',
+                    title: 'Firmware (BIOS / UEFI)',
+                    role: 'Software Permanen di Chip ROM',
+                    desc: 'Instruksi tingkat rendah yang tertanam langsung di chip motherboard. Tetap tersimpan walau komputer dimatikan dan tanpa listrik.',
+                    why: 'Menjalankan cek awal hardware (POST) dan memilih drive mana yang memuat Sistem Operasi saat booting.',
+                    example:
+                      'Menu UEFI Setup (ASUS, Lenovo, Dell) untuk boot dari Flashdisk, firmware router Wi-Fi, dan firmware SSD.',
+                    img: VISUAL_ASSETS.firmware,
+                  },
+                  {
+                    id: 'api',
+                    title: 'Middleware & API Runtime',
+                    role: 'Jembatan Antar Aplikasi',
+                    desc: 'Perangkat lunak perantara dan kumpulan fungsi siap pakai yang menghubungkan antar aplikasi, game, basis data, dan layanan cloud.',
+                    why: 'Memudahkan developer memakai fitur peta, pembayaran, atau grafis 3D tanpa menulis ulang dari nol.',
+                    example:
+                      'DirectX / Vulkan (grafis game), Google Maps API, Payment Gateway QRIS, Visual C++ / .NET Runtime.',
+                    img: VISUAL_ASSETS.apiMiddleware,
+                  },
+                ].map((item) => (
                   <button
                     key={item.id}
+                    type="button"
                     onClick={() => openComponentModal(item.id)}
-                    className={`p-5 rounded-xl border hover:shadow-md text-left flex flex-col justify-between transition-all cursor-pointer ${item.bg}`}
+                    className="group rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md text-left flex flex-col overflow-hidden transition-all cursor-pointer"
                   >
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="font-display font-bold text-base text-slate-900">
-                          {item.title}
-                        </span>
-                        <div
-                          className={`w-9 h-9 rounded-lg bg-gradient-to-br ${item.grad} text-white flex items-center justify-center`}
-                        >
-                          <Icon className="w-4 h-4" />
-                        </div>
-                      </div>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{item.desc}</p>
+                    <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                      <img
+                        src={item.img}
+                        alt={item.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
                     </div>
-                    <div className="mt-4 pt-3 border-t border-slate-200/80 text-xs text-slate-600 font-medium">
-                      {item.note}
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div className="space-y-1.5">
+                        <div className="text-[11px] font-semibold text-blue-700">{item.role}</div>
+                        <h4 className="font-display font-bold text-base text-slate-900">
+                          {item.title}
+                        </h4>
+                        <p className="text-xs text-slate-700 leading-relaxed">{item.desc}</p>
+                        <p className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-slate-100">
+                          <strong className="text-slate-800">Fungsi kunci:</strong> {item.why}
+                        </p>
+                      </div>
+                      <div className="p-3 rounded-lg bg-sky-50 border border-blue-100 text-[11px] text-slate-700 leading-relaxed">
+                        <strong className="text-[#0c1d5e] block mb-0.5">Contoh Nyata:</strong>
+                        {item.example}
+                      </div>
                     </div>
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </motion.div>
         )}
@@ -643,62 +853,80 @@ export function MaterialSlides({
           >
             <div className="flex items-center justify-between">
               <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900">
-                Software Produktivitas, Desain & Web
+                Software Produktivitas, Desain &amp; Web
               </h2>
               <span className="text-xs font-mono-num text-slate-500">3.3 Aplikasi Harian</span>
             </div>
 
-            <div className="surface-card p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-              {[
-                {
-                  id: 'office',
-                  title: 'Office & Produktivitas',
-                  icon: FileText,
-                  desc: 'Mengolah dokumen teks, rumus spreadsheet, dan presentasi untuk tugas akademik maupun pekerjaan.',
-                  example: 'MS Word, Excel, PowerPoint, Google Docs.',
-                  grad: 'from-blue-600 to-sky-500',
-                },
-                {
-                  id: 'multimedia',
-                  title: 'Desain & Multimedia',
-                  icon: Palette,
-                  desc: 'Merancang antarmuka UI, poster visual, animasi vektor, serta menyunting audio dan video HD.',
-                  example: 'Figma, Canva, Photoshop, CapCut, VLC.',
-                  grad: 'from-fuchsia-600 to-rose-500',
-                },
-                {
-                  id: 'browser',
-                  title: 'Web Browser & Kolaborasi',
-                  icon: Globe,
-                  desc: 'Menerjemahkan halaman web HTML/JS dengan sandbox keamanan sekaligus mendukung rapat daring.',
-                  example: 'Google Chrome, Firefox, Edge, Zoom.',
-                  grad: 'from-emerald-500 to-teal-500',
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
+            <div className="surface-card p-6 space-y-4">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Kelompok ini adalah perangkat lunak yang paling sering dipakai langsung oleh siswa,
+                guru, desainer, maupun pekerja kantor untuk menyelesaikan tugas sehari-hari.
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  {
+                    id: 'office',
+                    title: 'Office & Produktivitas',
+                    role: 'Dokumen, Data & Presentasi',
+                    desc: 'Mengolah teks terformat (makalah & daftar isi otomatis), spreadsheet rumus logika/grafik angka (SUM, IF, VLOOKUP), serta slide presentasi visual.',
+                    detail: 'Mendukung kerja tim lewat penyimpanan cloud dan pengeditan bersama secara real-time.',
+                    example: 'MS Word, Excel, PowerPoint, Google Docs, Google Sheets, LibreOffice, Notion.',
+                    img: VISUAL_ASSETS.office,
+                  },
+                  {
+                    id: 'multimedia',
+                    title: 'Desain & Multimedia',
+                    role: 'Grafis, UI/UX, Audio & Video',
+                    desc: 'Memanfaatkan akselerasi GPU untuk merancang poster vektor, antarmuka aplikasi (UI/UX), menyunting lapisan foto, serta memotong video HD dan audio.',
+                    detail: 'Termasuk pula aplikasi pemutar film, musik, dan perekam suara digital beresolusi tinggi.',
+                    example: 'Figma, Canva, Adobe Photoshop, GIMP, CapCut, Premiere Pro, Audacity, VLC, Spotify.',
+                    img: VISUAL_ASSETS.multimedia,
+                  },
+                  {
+                    id: 'browser',
+                    title: 'Web Browser & Kolaborasi',
+                    role: 'Akses Web & Rapat Daring',
+                    desc: 'Mesin perender yang menerjemahkan kode HTML, CSS, dan JavaScript menjadi halaman web interaktif lengkap dengan proteksi sandbox keamanan tiap tab.',
+                    detail: 'Dipadukan aplikasi rapat daring yang menghubungkan kamera, mikrofon, dan berbagi layar.',
+                    example: 'Google Chrome, Mozilla Firefox, Microsoft Edge, Safari, Zoom, Google Meet, Teams.',
+                    img: VISUAL_ASSETS.browser,
+                  },
+                ].map((item) => (
                   <button
                     key={item.id}
+                    type="button"
                     onClick={() => openComponentModal(item.id)}
-                    className="p-5 rounded-xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md text-left flex flex-col justify-between transition-all cursor-pointer"
+                    className="group rounded-xl bg-white border border-slate-200 hover:border-indigo-400 hover:shadow-md text-left flex flex-col overflow-hidden transition-all cursor-pointer"
                   >
-                    <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <div
-                          className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.grad} text-white flex items-center justify-center`}
-                        >
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <h4 className="font-display font-bold text-base text-slate-900">{item.title}</h4>
-                      </div>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                    <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                      <img
+                        src={item.img}
+                        alt={item.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
                     </div>
-                    <div className="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500 font-medium">
-                      Contoh: {item.example}
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div className="space-y-1.5">
+                        <div className="text-[11px] font-semibold text-fuchsia-700">{item.role}</div>
+                        <h4 className="font-display font-bold text-base text-slate-900">
+                          {item.title}
+                        </h4>
+                        <p className="text-xs text-slate-700 leading-relaxed">{item.desc}</p>
+                        <p className="text-xs text-slate-600 leading-relaxed pt-1 border-t border-slate-100">
+                          {item.detail}
+                        </p>
+                      </div>
+                      <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-relaxed">
+                        <strong className="text-slate-900 block mb-0.5">Contoh Aplikasi:</strong>
+                        {item.example}
+                      </div>
                     </div>
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
           </motion.div>
         )}
@@ -713,74 +941,67 @@ export function MaterialSlides({
           >
             <div className="flex items-center justify-between">
               <h2 className="text-xl sm:text-2xl font-display font-bold text-slate-900">
-                Software Utilitas & Keamanan Sistem
+                Software Utilitas &amp; Keamanan Sistem
               </h2>
               <span className="text-xs font-mono-num text-slate-500">3.4 Utilitas</span>
             </div>
 
             <div className="surface-card p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-              <button
-                onClick={() => openComponentModal('antivirus')}
-                className="p-5 rounded-xl bg-rose-50/70 hover:bg-rose-50 border border-rose-200 hover:border-rose-400 text-left flex flex-col justify-between transition-all cursor-pointer"
-              >
-                <div>
-                  <div className="flex items-center gap-2 mb-2 text-rose-700">
-                    <ShieldCheck className="w-5 h-5" />
-                    <h4 className="font-display font-bold text-base text-slate-900">
-                      Antivirus & Firewall
-                    </h4>
+              {[
+                {
+                  id: 'antivirus',
+                  title: 'Antivirus & Firewall',
+                  role: 'Proteksi Malware Real-Time',
+                  desc: 'Memindai file unduhan & flashdisk dari virus, trojan, spyware, dan ransomware sekaligus menyaring lalu lintas jaringan internet yang mencurigakan.',
+                  example: 'Windows Defender, Bitdefender, Kaspersky, Malwarebytes, Windows Firewall.',
+                  img: VISUAL_ASSETS.antivirus,
+                },
+                {
+                  id: 'backup',
+                  title: 'Backup & Cloud Sync',
+                  role: 'Pencadangan Otomatis · Wajib Aktif',
+                  desc: 'Menyalin dokumen penting otomatis ke server cloud atau drive eksternal sehingga data bisa dipulihkan bila laptop rusak atau file terhapus.',
+                  example: 'Google Drive Sync, Microsoft OneDrive, iCloud Drive, Dropbox, Time Machine.',
+                  img: VISUAL_ASSETS.backup,
+                },
+                {
+                  id: 'optimizer',
+                  title: 'System Optimizer',
+                  role: 'Perawatan & Pemantau Performa',
+                  desc: 'Membersihkan file cache sampah sementara, mengatur program startup saat booting, dan memantau pemakaian CPU, RAM, suhu, serta kesehatan SSD.',
+                  example: 'Disk Cleanup, Storage Sense, Task Manager / Resource Monitor, Activity Monitor.',
+                  img: VISUAL_ASSETS.optimizer,
+                },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => openComponentModal(item.id)}
+                  className="group rounded-xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md text-left flex flex-col overflow-hidden transition-all cursor-pointer"
+                >
+                  <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                    <img
+                      src={item.img}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    Mendeteksi malware secara real-time dan menyaring lalu lintas jaringan mencurigakan.
-                  </p>
-                </div>
-                <div className="mt-4 p-3 rounded-lg bg-white border border-rose-200 font-mono-num text-xs text-rose-800">
-                  Proteksi aktif · Cegah Trojan & Ransomware
-                </div>
-              </button>
-
-              <button
-                onClick={() => openComponentModal('backup')}
-                className="p-5 rounded-xl bg-emerald-50/80 hover:bg-emerald-50 border-2 border-emerald-400 text-left flex flex-col justify-between transition-all cursor-pointer shadow-sm"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2 text-emerald-700">
-                      <Cloud className="w-5 h-5" />
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-semibold text-emerald-700">{item.role}</div>
                       <h4 className="font-display font-bold text-base text-slate-900">
-                        Backup & Cloud Sync
+                        {item.title}
                       </h4>
+                      <p className="text-xs text-slate-700 leading-relaxed">{item.desc}</p>
                     </div>
-                    <span className="text-[11px] font-bold text-emerald-700">Wajib Aktif</span>
+                    <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 leading-relaxed">
+                      <strong className="text-slate-900 block mb-0.5">Contoh Nyata:</strong>
+                      {item.example}
+                    </div>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    Menyalin dokumen penting otomatis ke cloud atau drive eksternal agar tidak hilang.
-                  </p>
-                </div>
-                <div className="mt-4 p-3 rounded-lg bg-white border border-emerald-200 font-mono-num text-xs text-emerald-800">
-                  Google Drive · OneDrive · Auto-Sync
-                </div>
-              </button>
-
-              <button
-                onClick={() => openComponentModal('optimizer')}
-                className="p-5 rounded-xl bg-sky-50/70 hover:bg-sky-50 border border-sky-200 hover:border-sky-400 text-left flex flex-col justify-between transition-all cursor-pointer"
-              >
-                <div>
-                  <div className="flex items-center gap-2 mb-2 text-sky-700">
-                    <Gauge className="w-5 h-5" />
-                    <h4 className="font-display font-bold text-base text-slate-900">
-                      System Optimizer
-                    </h4>
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    Membersihkan cache sementara, memantau beban CPU/RAM, dan mengatur aplikasi startup.
-                  </p>
-                </div>
-                <div className="mt-4 p-3 rounded-lg bg-white border border-sky-200 font-mono-num text-xs text-sky-800">
-                  Disk Cleanup · Resource Monitor
-                </div>
-              </button>
+                </button>
+              ))}
             </div>
           </motion.div>
         )}
@@ -805,40 +1026,140 @@ export function MaterialSlides({
               </span>
             </div>
 
-            <div className="surface-card p-6 space-y-4">
+            <div className="surface-card p-6 space-y-5">
               {currentSlide === 15 && (
                 <>
-                  <h3 className="text-2xl font-display font-extrabold text-slate-900">
-                    Proses Booting Hingga Sistem Siap Dipakai
-                  </h3>
-                  <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-                    Saat komputer dinyalakan, firmware <strong>UEFI/BIOS</strong> memeriksa perangkat
-                    keras (POST), lalu memanggil <strong>Bootloader</strong> untuk memuat{' '}
-                    <strong>Kernel Sistem Operasi</strong> dari SSD ke RAM.
-                  </p>
-                  <div className="p-4 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-sky-900 font-medium">
-                    Alur Booting: Power ON → UEFI/BIOS POST → Bootloader → Kernel OS → Desktop Siap
+                  <div className="space-y-2">
+                    <h3 className="text-2xl font-display font-extrabold text-slate-900">
+                      Proses Booting Hingga Sistem Siap Dipakai
+                    </h3>
+                    <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                      Saat tombol power ditekan, komputer belum langsung menampilkan desktop. Listrik
+                      membangunkan chip <strong>UEFI/BIOS</strong> di motherboard untuk memeriksa
+                      kesehatan CPU, RAM, keyboard, dan SSD (proses <em>POST</em>), lalu memanggil{' '}
+                      <strong>Bootloader</strong> guna memuat <strong>Kernel OS</strong> dari SSD ke
+                      dalam RAM hingga antarmuka desktop muncul siap digunakan.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    {[
+                      {
+                        step: 'Langkah 1',
+                        title: 'Power ON & UEFI/BIOS',
+                        desc: 'Firmware pada motherboard aktif dan menjalankan tes POST ke seluruh hardware.',
+                        img: VISUAL_ASSETS.firmware,
+                      },
+                      {
+                        step: 'Langkah 2',
+                        title: 'Bootloader Baca SSD',
+                        desc: 'UEFI menunjuk SSD/Harddisk tempat sistem operasi Windows/Linux/macOS tersimpan.',
+                        img: VISUAL_ASSETS.ssd,
+                      },
+                      {
+                        step: 'Langkah 3',
+                        title: 'Muat Kernel ke RAM',
+                        desc: 'Kernel Sistem Operasi dan Device Driver disalin ke RAM agar proses super cepat.',
+                        img: VISUAL_ASSETS.kernel,
+                      },
+                      {
+                        step: 'Langkah 4',
+                        title: 'Desktop Siap Dipakai',
+                        desc: 'Layar login dan GUI desktop muncul. Pengguna bisa membuka aplikasi.',
+                        img: VISUAL_ASSETS.guiDesktop,
+                      },
+                    ].map((s) => (
+                      <div
+                        key={s.step}
+                        className="rounded-xl bg-white border border-slate-200 overflow-hidden flex flex-col"
+                      >
+                        <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                          <img
+                            src={s.img}
+                            alt={s.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="p-3.5 space-y-1">
+                          <div className="text-[11px] font-bold text-blue-700">{s.step}</div>
+                          <div className="font-display font-bold text-sm text-slate-900">
+                            {s.title}
+                          </div>
+                          <p className="text-xs text-slate-600 leading-relaxed">{s.desc}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </>
               )}
 
               {currentSlide === 16 && (
                 <>
-                  <h3 className="text-2xl font-display font-extrabold text-slate-900">
-                    Compiler vs Interpreter
-                  </h3>
-                  <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-                    CPU hanya memahami bahasa mesin biner (0 dan 1), sehingga kode sumber program
-                    harus diterjemahkan terlebih dahulu.
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                    <div className="p-3.5 rounded-xl bg-orange-50 border border-orange-200 text-orange-950">
-                      <strong>Compiler (C++, Rust, Go):</strong> Menerjemahkan seluruh kode sekaligus
-                      menjadi file mesin yang cepat.
+                  <div className="space-y-2">
+                    <h3 className="text-2xl font-display font-extrabold text-slate-900">
+                      Compiler vs Interpreter: Cara Menerjemahkan Kode
+                    </h3>
+                    <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                      Manusia menulis program dalam bahasa yang mudah dibaca (seperti Python atau
+                      C++), tetapi <strong>CPU</strong> hanya mengerti angka biner (<code>0</code>{' '}
+                      dan <code>1</code>). Karena itu, kode sumber wajib diterjemahkan terlebih
+                      dahulu lewat dua metode utama:
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div className="rounded-xl bg-orange-50/60 border border-orange-200 overflow-hidden flex flex-col">
+                      <div className="aspect-[16/9] w-full bg-slate-100 overflow-hidden border-b border-orange-100">
+                        <img
+                          src={VISUAL_ASSETS.compiler}
+                          alt="Alur Kerja Compiler"
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="p-4 space-y-2">
+                        <div className="text-[11px] font-bold text-orange-700">
+                          Metode 1 · Terjemah Sekaligus
+                        </div>
+                        <h4 className="font-display font-bold text-base text-slate-900">
+                          Compiler (C++, Rust, Go)
+                        </h4>
+                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                          Seluruh file kode sumber dicek dan diterjemahkan sekaligus menjadi file
+                          program mesin (contoh: <code>.exe</code>). Jika ada error, seluruh proses
+                          kompilasi berhenti hingga diperbaiki.
+                        </p>
+                        <div className="p-2.5 rounded-lg bg-white border border-orange-200 text-xs text-orange-950 font-medium">
+                          Alur: Kode Sumber → Compiler → File Biner (.exe) → Dijalankan Sangat Cepat
+                        </div>
+                      </div>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950">
-                      <strong>Interpreter (Python, JavaScript):</strong> Menjalankan kode baris demi
-                      baris secara langsung.
+
+                    <div className="rounded-xl bg-emerald-50/60 border border-emerald-200 overflow-hidden flex flex-col">
+                      <div className="aspect-[16/9] w-full bg-slate-100 overflow-hidden border-b border-emerald-100">
+                        <img
+                          src={VISUAL_ASSETS.interpreter}
+                          alt="Alur Kerja Interpreter"
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="p-4 space-y-2">
+                        <div className="text-[11px] font-bold text-emerald-700">
+                          Metode 2 · Baris demi Baris
+                        </div>
+                        <h4 className="font-display font-bold text-base text-slate-900">
+                          Interpreter (Python, JavaScript, PHP)
+                        </h4>
+                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                          Kode dibaca, diterjemahkan, dan langsung dijalankan baris demi baris.
+                          Sangat praktis untuk belajar, uji coba cepat, dan pengembangan web.
+                        </p>
+                        <div className="p-2.5 rounded-lg bg-white border border-emerald-200 text-xs text-emerald-950 font-medium">
+                          Alur: Kode Baris 1 → Eksekusi → Baris 2 → Eksekusi (Langsung Muncul Hasil)
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </>
@@ -846,46 +1167,129 @@ export function MaterialSlides({
 
               {currentSlide === 17 && (
                 <>
-                  <h3 className="text-2xl font-display font-extrabold text-slate-900">
-                    Manajemen Proses &amp; Antarmuka GUI / CLI
-                  </h3>
-                  <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-                    Saat aplikasi dibuka, sistem operasi mengalokasikan memori RAM dan menjadwalkan
-                    CPU, lalu pengguna berinteraksi lewat <strong>GUI</strong> atau terminal{' '}
-                    <strong>CLI</strong>.
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                  <div className="space-y-2">
+                    <h3 className="text-2xl font-display font-extrabold text-slate-900">
+                      Eksekusi Multitasking, RAM &amp; Antarmuka (GUI / CLI)
+                    </h3>
+                    <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                      Ketika kamu membuka Chrome, Word, dan Spotify bersamaan,{' '}
+                      <strong>Process Manager</strong> membagi giliran kerja CPU dalam milidetik,{' '}
+                      <strong>Memory Manager</strong> memberi ruang RAM khusus untuk tiap aplikasi,
+                      lalu kamu berinteraksi lewat tampilan grafis (<strong>GUI</strong>) atau
+                      perintah teks (<strong>CLI</strong>).
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                     {[
-                      { name: 'GUI Desktop', icon: AppWindow },
-                      { name: 'CLI Terminal', icon: Terminal },
-                      { name: 'RAM Allocation', icon: Layers },
-                      { name: 'Driver I/O', icon: Plug },
-                    ].map((out) => {
-                      const Icon = out.icon;
-                      return (
-                        <div
-                          key={out.name}
-                          className="p-3 rounded-xl bg-violet-50 border border-violet-200 text-center text-xs font-semibold text-violet-900"
-                        >
-                          <Icon className="w-5 h-5 mx-auto mb-1 text-violet-600" />
-                          {out.name}
+                      {
+                        step: 'Tahap 1',
+                        name: 'Process Manager',
+                        desc: 'Menjadwalkan giliran CPU agar banyak aplikasi berjalan bersamaan tanpa lag.',
+                        img: VISUAL_ASSETS.processMgr,
+                      },
+                      {
+                        step: 'Tahap 2',
+                        name: 'Memory Manager (RAM)',
+                        desc: 'Menyediakan ruang kerja sementara tiap aplikasi agar tidak saling bertabrakan.',
+                        img: VISUAL_ASSETS.memoryMgr,
+                      },
+                      {
+                        step: 'Tahap 3',
+                        name: 'Antarmuka GUI',
+                        desc: 'Pengguna mengklik ikon, tombol, dan jendela visual dengan mouse atau layar sentuh.',
+                        img: VISUAL_ASSETS.guiDesktop,
+                      },
+                      {
+                        step: 'Alternatif',
+                        name: 'Antarmuka CLI',
+                        desc: 'Teknisi atau programmer mengetik perintah teks langsung di Terminal / PowerShell.',
+                        img: VISUAL_ASSETS.interpreter,
+                      },
+                    ].map((out) => (
+                      <div
+                        key={out.name}
+                        className="rounded-xl bg-white border border-slate-200 overflow-hidden flex flex-col"
+                      >
+                        <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                          <img
+                            src={out.img}
+                            alt={out.name}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
                         </div>
-                      );
-                    })}
+                        <div className="p-3.5 space-y-1">
+                          <div className="text-[11px] font-bold text-violet-700">{out.step}</div>
+                          <div className="font-display font-bold text-sm text-slate-900">
+                            {out.name}
+                          </div>
+                          <p className="text-xs text-slate-600 leading-relaxed">{out.desc}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </>
               )}
 
               {currentSlide === 18 && (
                 <>
-                  <h3 className="text-2xl font-display font-extrabold text-slate-900">
-                    File System &amp; Cloud Storage
-                  </h3>
-                  <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-                    Agar hasil kerja tersimpan permanen saat perangkat dimatikan, software memakai{' '}
-                    <strong>File System</strong> (NTFS, APFS, ext4) untuk menyimpan data ke SSD
-                    serta sinkronisasi cloud antar perangkat.
-                  </p>
+                  <div className="space-y-2">
+                    <h3 className="text-2xl font-display font-extrabold text-slate-900">
+                      Cara File System &amp; Cloud Storage Menyimpan Data
+                    </h3>
+                    <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                      Data di dalam RAM akan hilang saat listrik padam. Saat kamu menekan{' '}
+                      <strong>Save (Ctrl+S)</strong>, <strong>File System</strong> (seperti NTFS
+                      di Windows, APFS di macOS, atau ext4 di Linux) mengatur nama file, ekstensi,
+                      izin akses, dan lokasi penyimpanan di <strong>SSD/Harddisk</strong>, lalu dapat
+                      disinkronkan otomatis ke <strong>Cloud</strong>.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {[
+                      {
+                        step: 'Langkah 1',
+                        title: 'File System Menata Data',
+                        desc: 'Aplikasi menyerahkan data ke OS. File System memberi nama, folder, dan tabel lokasi (NTFS / APFS / ext4).',
+                        img: VISUAL_ASSETS.filesystem,
+                      },
+                      {
+                        step: 'Langkah 2',
+                        title: 'Tulis Permanen ke SSD',
+                        desc: 'Driver penyimpanan menulis sinyal bit data secara permanen ke chip flash SSD atau piringan harddisk.',
+                        img: VISUAL_ASSETS.ssd,
+                      },
+                      {
+                        step: 'Langkah 3',
+                        title: 'Sinkronisasi ke Cloud',
+                        desc: 'Salinan file otomatis diunggah ke Google Drive / OneDrive agar aman dan bisa dibuka dari HP maupun laptop lain.',
+                        img: VISUAL_ASSETS.backup,
+                      },
+                    ].map((item) => (
+                      <div
+                        key={item.step}
+                        className="rounded-xl bg-white border border-slate-200 overflow-hidden flex flex-col"
+                      >
+                        <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-100">
+                          <img
+                            src={item.img}
+                            alt={item.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="p-4 space-y-1">
+                          <div className="text-[11px] font-bold text-emerald-700">{item.step}</div>
+                          <div className="font-display font-bold text-sm text-slate-900">
+                            {item.title}
+                          </div>
+                          <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </>
               )}
             </div>
@@ -1027,11 +1431,18 @@ export function MaterialSlides({
 
       {/* Software Component Detail Modal */}
       {selectedComponent && (
-        <div className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+          onClick={() => {
+            soundEngine.playClick();
+            setSelectedComponent(null);
+          }}
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4"
+        >
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-lg bg-white border-2 border-blue-200 rounded-2xl shadow-2xl p-6 relative"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-xl bg-white border border-blue-200 rounded-2xl shadow-2xl overflow-hidden relative max-h-[90vh] flex flex-col"
           >
             <button
               onClick={() => {
@@ -1039,37 +1450,107 @@ export function MaterialSlides({
                 setSelectedComponent(null);
               }}
               aria-label="Tutup Detail"
-              className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
+              className="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/90 text-slate-700 hover:text-slate-950 hover:bg-white shadow-sm cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-[#0c1d5e] text-amber-300 flex items-center justify-center">
-                {(() => {
-                  const Icon = ICON_LOOKUP[selectedComponent.iconName] || Layers;
-                  return <Icon className="w-6 h-6" />;
-                })()}
+            {COMPONENT_IMAGE_MAP[selectedComponent.id] && (
+              <div className="aspect-[16/9] w-full bg-slate-100 overflow-hidden border-b border-slate-100 shrink-0">
+                <img
+                  src={COMPONENT_IMAGE_MAP[selectedComponent.id]}
+                  alt={selectedComponent.name}
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <div>
-                <div className="text-xs font-bold text-blue-700">
-                  {selectedComponent.categoryLabel}
+            )}
+
+            <div className="p-5 sm:p-6 overflow-y-auto space-y-3">
+              <div className="flex items-center gap-3">
+                {!COMPONENT_IMAGE_MAP[selectedComponent.id] && (
+                  <div className="w-12 h-12 rounded-xl bg-[#0c1d5e] text-amber-300 flex items-center justify-center shrink-0">
+                    {(() => {
+                      const Icon = ICON_LOOKUP[selectedComponent.iconName] || Layers;
+                      return <Icon className="w-6 h-6" />;
+                    })()}
+                  </div>
+                )}
+                <div>
+                  <div className="text-xs font-semibold text-blue-700">
+                    {selectedComponent.categoryLabel}
+                  </div>
+                  <h3 className="font-display font-bold text-xl text-slate-900">
+                    {selectedComponent.name}
+                  </h3>
                 </div>
-                <h3 className="font-display font-bold text-xl text-slate-900">
-                  {selectedComponent.name}
-                </h3>
+              </div>
+
+              <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
+                <p>{selectedComponent.description}</p>
+                <div className="p-3.5 rounded-xl bg-sky-50 border border-blue-200">
+                  <div className="text-xs font-bold text-[#0c1d5e] mb-1">
+                    Fungsi &amp; Cara Kerja:
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    {selectedComponent.detail}
+                  </p>
+                </div>
+                <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                  <div className="text-xs font-bold text-emerald-800 mb-1">Contoh Nyata:</div>
+                  <p className="text-xs sm:text-sm text-emerald-800 leading-relaxed">
+                    {selectedComponent.example}
+                  </p>
+                </div>
               </div>
             </div>
+          </motion.div>
+        </div>
+      )}
 
-            <div className="space-y-3 text-sm text-slate-700 leading-relaxed">
-              <p>{selectedComponent.description}</p>
-              <div className="p-3.5 rounded-xl bg-sky-50 border border-blue-200">
-                <div className="text-xs font-bold text-[#0c1d5e] mb-1">Fungsi &amp; Mekanisme:</div>
-                <p className="text-xs text-slate-700">{selectedComponent.detail}</p>
-              </div>
-              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                <div className="text-xs font-bold text-emerald-800 mb-1">Contoh Nyata:</div>
-                <p className="text-xs text-emerald-700">{selectedComponent.example}</p>
+      {/* Hardware Photo Zoom Modal */}
+      {zoomedHardware && (
+        <div
+          onClick={() => {
+            soundEngine.playClick();
+            setZoomedHardware(null);
+          }}
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden relative"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                setZoomedHardware(null);
+              }}
+              aria-label="Tutup Gambar"
+              className="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/90 text-slate-700 hover:text-slate-950 hover:bg-white shadow-sm cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="aspect-[4/3] w-full bg-slate-50 border-b border-slate-100">
+              <img
+                src={zoomedHardware.img}
+                alt={zoomedHardware.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="p-5 sm:p-6 space-y-2.5">
+              <div className="text-xs font-semibold text-blue-700">{zoomedHardware.role}</div>
+              <h3 className="font-display font-bold text-xl text-slate-900">
+                {zoomedHardware.name}
+              </h3>
+              <p className="text-sm text-slate-700 leading-relaxed">{zoomedHardware.desc}</p>
+              <div className="pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700">
+                <strong className="text-[#0c1d5e]">Hubungan dengan Software:</strong>{' '}
+                {zoomedHardware.softwareLink}
               </div>
             </div>
           </motion.div>

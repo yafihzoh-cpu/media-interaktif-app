@@ -250,11 +250,11 @@ export function HomeSlide({
       accent: 'text-amber-700',
       cards: [
         {
-          title: 'Game Lari & Koin',
-          desc: 'Lari, lompat rintangan virus, dan kumpulkan koin & software.',
+          title: 'Lari Komponen Software',
+          desc: 'Game lari Level 1–3: Sistem, Aplikasi, dan Pemrograman.',
           icon: Gamepad2,
           slideId: 26,
-          meta: gameScore > 0 ? `Best ${gameScore}` : 'Runner',
+          meta: gameScore > 0 ? `Best ${gameScore}` : 'Level 1–3',
           iconCls: 'bg-amber-400 text-[#0c1d5e]',
         },
         {
